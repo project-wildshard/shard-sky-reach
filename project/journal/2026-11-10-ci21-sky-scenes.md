@@ -13,4 +13,4 @@ import: engine's `src/client/game/plugin/scene` is the public
 `@wildshard/engine/game/plugin/scene`; the `sky-scene-source` fixture was
 already here. `sky-mill-scene-intake` proves intake, not this runtime binding.
 
-Map: project-wildshard-meta docs/plans/test-coverage/CI21-PORT-MAP.json.
+Map: project-wildshard-meta docs/plans-jake/test-coverage/CI21-PORT-MAP.json.

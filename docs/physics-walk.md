@@ -1,6 +1,6 @@
 # Far Reach walk report
 
-> Written by: Claude (mini-shardvis, Mac mini), 2026-11-16. Meta `docs/plans/test-coverage/SHARD-REPOS.md` SH-sky-3.
+> Written by: Claude (mini-shardvis, Mac mini), 2026-11-16. Meta `docs/plans-jake/test-coverage/SHARD-REPOS.md` SH-sky-3.
 
 > **State:** current, 2026-11-16. 10 of 10 legs walk to their end on the real GPU, none sticks or falls.
 
