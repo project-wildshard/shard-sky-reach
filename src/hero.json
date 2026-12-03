@@ -1,5 +1,5 @@
 {
-  "content": "6f7209750d54e854154a6509c8e719aba7336d769171719cc78e4fafc85d821a",
+  "content": "cc65def1a12d0949706b571165eafb42de6ab4cab1fcfaf6d09e879dae0ee740",
   "captured": "2026-11-27T11:54:12.293Z",
   "base": "http://127.0.0.1:50600",
   "card": {
@@ -7,5 +7,5 @@
     "thumbs/far-reach-portrait.jpg": "022cb0cd694f313dc4f021e8e0710266e77702cba4b6e80bfc108ce2a0681a0c",
     "thumbs/far-reach-landscape.jpg": "83542b3df651a7bf3699e2c5fa379ea227b7ddb79dc01a652ef4d1dd4c850956"
   },
-  "look": "197ce1f9579fe211a6a7c9356e4af19a803a2baaff494c74cad9afa69e0d55c5"
+  "look": "e1903c77db55e6ad61d7d21826b1264ccce0590013a0116e195a4e221caec3ad"
 }

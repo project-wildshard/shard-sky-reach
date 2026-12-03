@@ -6,7 +6,7 @@ import type { KindBakeOptions, KindCollider, PieceBake } from '@wildshard/sdk/ba
 export const SKY_IDENTITY = { slug: 'far-reach', name: 'Sky Reach' } as const;
 
 /** A Sky world piece: a `BakedPiece` whose extra rows keep their type for the bake's readers (the client's tints, hulls, rigs). */
-export class SkyPiece<R extends object = Record<never, never>> extends BakedPiece {
+export class SkyPiece<R extends object = object> extends BakedPiece {
   readonly extras: R;
   constructor(name: string, kinds: readonly (readonly [string, InstancedMesh])[], colliders: readonly KindCollider[], options: KindBakeOptions, extras: R) {
     super(name, kinds, colliders, options, Object.fromEntries(Object.entries(extras)));
