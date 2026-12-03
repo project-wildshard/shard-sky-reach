@@ -1,7 +1,7 @@
 # S1 byte-preserving lint debt
 
-**Status:** in progress (2026-11-08): all 12 counts retained under the
-byte-identity constraint.
+> **State:** in progress (2026-11-08): all 12 counts retained under the
+> byte-identity constraint.
 
 Baseline: 677af030ebbc1c52bb2e120a4ad462ace5bbda6e.
 Two original-source pnpm build:shards builds match all 268 files and

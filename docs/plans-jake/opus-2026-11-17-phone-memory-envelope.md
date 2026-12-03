@@ -38,6 +38,6 @@ on the same client predicts 848 MB, so Far Reach adds about 285 MB.
 
 ## Rows
 
-| Row | Work | Done when |
-| --- | --- | --- |
-| FM1 | Load the phone rig only (`storm-roc.phone.glb`) on the phone tier; keep the two card images out of play; split `prepared-models.glb` so the far half streams. | `wildshard memory` on the prepared product predicts at most 1,000 MB (loading renderer x2.0). Record shard and engine SHAs. Then lower the CI ratchet (MG11) to the new peak + 10%. |
+| Row | Work | Done when | State |
+|---|---|---|---|
+| FM1 | Load the phone rig only (`storm-roc.phone.glb`) on the phone tier; keep the two card images out of play; split `prepared-models.glb` so the far half streams. | `wildshard memory` on the prepared product predicts at most 1,000 MB (loading renderer x2.0). Record shard and engine SHAs. Then lower the CI ratchet (MG11) to the new peak + 10%. | open |
