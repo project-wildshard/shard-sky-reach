@@ -17,7 +17,7 @@ From an engine checkout with the pinned products (`node scripts/pins.ts install`
 # the Node harness on the checked products (the physics ruler, no GPU)
 node scripts/physics-baseline.mjs --mode=walk --no-build --shard=far-reach
 # the same legs in headless Chromium on the host GPU (Metal via ANGLE), phone tier 390x844
-scripts/browser-lane.sh node scripts/physics-baseline.mjs --mode=walk --gpu --shard=far-reach --url=<preview URL>
+wildshard lane browser -- node scripts/physics-baseline.mjs --mode=walk --gpu --shard=far-reach --url=<preview URL>
 ```
 
 A leg fails on 2 s without 0.3 m of progress (stuck), an incomplete route or a timeout; the script exits non-zero.
