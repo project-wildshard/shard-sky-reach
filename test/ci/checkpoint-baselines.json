@@ -1,4 +1,10 @@
 {
+  "0.1.124 darwin-arm64": {
+    "far-reach": "b248973184a98bc32bc774ca3530c59e907fd365b1e10b31c38a7abe8ddfe4b7"
+  },
+  "0.1.124 linux-x64": {
+    "far-reach": "b248973184a98bc32bc774ca3530c59e907fd365b1e10b31c38a7abe8ddfe4b7"
+  },
   "0.1.18 darwin-arm64": {
     "far-reach": "bf2af3f46a60c6f48b6c67307bd9b4711c177a863e82ab800a30133f283f51cc"
   },
