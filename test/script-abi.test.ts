@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { compileDecisionScripts } from '@wildshard/sdk/buildDecisionScripts';
-import { SCRIPT_V1_REFERENCE_KINDS } from '@wildshard/format/decisionScripts';
+import { SCRIPT_REFERENCE_KINDS } from '@wildshard/format/decisionScripts';
 import { ROC_DECISION } from '../src/generators/rows/rocDecision';
 
 const ROWS: readonly { readonly id: string; readonly abi: string; readonly source: string }[] = [...ROC_DECISION];
@@ -12,7 +12,7 @@ const ROWS: readonly { readonly id: string; readonly abi: string; readonly sourc
 /** Each row's own alias targets, numbered: the names it binds, standing in for the shard's catalogues. */
 function ownRegistries(row: object): Record<string, ReadonlyMap<string, number>> {
   const fields = row as Readonly<Record<string, unknown>>;
-  return Object.fromEntries(SCRIPT_V1_REFERENCE_KINDS.flatMap(kind => {
+  return Object.fromEntries(SCRIPT_REFERENCE_KINDS.flatMap(kind => {
     const aliases = fields[kind];
     if (aliases === undefined || aliases === null || typeof aliases !== 'object') return [];
     return [[kind, new Map([...new Set(Object.values(aliases as Record<string, string>))].map((target, index) => [target, index + 1]))]];
