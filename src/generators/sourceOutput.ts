@@ -6,6 +6,9 @@ import { skyWorldSceneValues, readMillSceneValues, type SkyWorldSceneValues } fr
 import { emitNamedBlobs, nameBlob } from '@wildshard/sdk/blobs';
 import STRINGS from '../data/strings.json' with { type: 'json' };
 import { SKY_GUST_TARGETS } from './gustTargets';
+import { haPort } from './haPorts';
+import manifest from '../manifest.json' with { type: 'json' };
+import { skyPosts } from './rows/declaredCreatures';
 import { emitPlatformSections } from '@wildshard/sdk/platformSections';
 import { ROC_DECISION, ROC_MOVES, ROC_WORLD_TARGETS } from './rows/rocDecision';
 import { ROC_STRIKES } from './rows/brains';
@@ -66,6 +69,7 @@ export function skyOutputValues(scenes: SkyWorldSceneValues): SkySourceOutput {
     ['world/scenes', scenes.scenes],
     ['sim/runtime-plan', { kind: 'held-melee', recipe: SKY_NATIVE_WORLD, baked }],
     ['sim/scripts', ROC_DECISION], ['actors/moves', ROC_MOVES], ['actors/strikes', ROC_STRIKES], ['world/targets', { targets: SKY_GUST_TARGETS, spots: ROC_WORLD_TARGETS.spots }],
+    ...haPort('respawn') ? [['world/waypoints', skyPosts(manifest.spawn)] as const] : [],
   ])),
 } satisfies ProjectOutput;
 }

@@ -88,3 +88,11 @@ export const SKY_DECLARED_ENCOUNTERS = [{ id: 'far.roc.fight', entity: ROC_ID, k
 /** The Roc's boss panel, mounted by a runtime-plan page from its declared `ui` row (the shared engine row). */
 export const SKY_DECLARED_UI = [{ kind: 'bossPanel', id: 'far.roc.panel', encounter: 'far.roc.fight', name: ROC_DEFINITION.name,
   title: ROC_DEFINITION.title, retry: ROC_DEFINITION.retryTitle }];
+
+/** HOST-AUDIT HA29 (switch `respawn`): the places a player stands again, as `world/waypoints` respawn posts: the start (the
+ *  manifest's spawn) and the Roc's at the fallen bridge, so her encounter names no `respawn` of its own. */
+export function skyPosts(spawn: { x: number; y: number; z: number; yaw: number }): { posts: Record<string, unknown>[] } {
+  const [row] = SKY_DECLARED_ENCOUNTERS, { at, yaw } = row.respawn, turned = (angle: number): number => angle - 2 * Math.PI * Math.round(angle / (2 * Math.PI));
+  return { posts: [{ id: 'start', kind: 'respawn', at: [spawn.x, spawn.y, spawn.z], yaw: turned(spawn.yaw), start: true },
+    { id: `${row.id}.respawn`, kind: 'respawn', at: [...at], yaw: turned(yaw), encounter: row.id }] };
+}
