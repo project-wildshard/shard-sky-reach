@@ -9,6 +9,7 @@ import { FAN_ID } from './rows/items';
 import { SKY_SCENE_MOTION } from './clientMotion';
 import STRINGS from '../data/strings.json' with { type: 'json' };
 import { SKY_RUNTIME_BOOT } from './rows/runtimeBoot';
+import { haPort } from './haPorts';
 
 const { capture, ...quest } = parsePersistedQuestPage(skyQuestPage());
 const wind = skyWindView();
@@ -39,5 +40,6 @@ export const SKY_CLIENT_PLAN = parseClientPlan({ version: 1, features: [
   { kind: 'boss.telegraph', actor: SKY_PAGE_PROGRAM.fight.id, view: { kind: 'lane-sheet', strike: 'far.roc.galeWall', system: 'far.galeWall',
     height: 5, thickness: 0.4, y: 2.5, ahead: 2, opacity: [0.06, 0.22], color: 0xc8f1f8 } },
   { kind: 'fx.trail', rows: [{ id: 'far.rayWake', members: SKY_PAGE_PROGRAM.population.groups.rays.map(row => row.id), library: 'sky', look: 'ray-wake', name: RAY_WAKE.name, points: RAY_WAKE.samples, every: RAY_WAKE.every, width: RAY_WAKE.width, minimum: 0.05, movementSq: 0 }] },
-  { kind: 'debug.expose', name: 'farReach' },
+  // HOST-AUDIT `debug.handle` (HA21, S52): the engine's dev tools expose a running world; the page kind is deprecated
+  ...haPort('debug') ? [] : [{ kind: 'debug.expose' as const, name: 'farReach' }],
 ] });
