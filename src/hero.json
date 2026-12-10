@@ -1,11 +1,11 @@
 {
   "content": "97246840b258d6c5fef76eba52074f58041ad63b889bf9bdd6e8429568159e23",
-  "captured": "2026-12-09T18:25:27.977Z",
-  "base": "http://127.0.0.1:60499",
+  "captured": "2026-12-10T05:19:06.424Z",
+  "base": "http://127.0.0.1:58979",
   "card": {
-    "thumbs/far-reach.jpg": "2ad7a7a9ad76cc0eea30c6ae081cd0dc15418407ceb69bda4ac736dd6615f9bf",
-    "thumbs/far-reach-portrait.jpg": "f6eab39788708d47b87132e4696f1b174de69f32903add1cbba9be2d1727b02b",
-    "thumbs/far-reach-landscape.jpg": "88f88f35013f35bf3d2737d0f7ccc0249c668c324a5e75cf1b8c6b882eb9a1e4"
+    "thumbs/far-reach.jpg": "79de115610d928c391ab452722ed353bcdf1180b693a028f090215affb652760",
+    "thumbs/far-reach-portrait.jpg": "36708eb388b766e121be55f4ea35acbdf5fd1d50d451b394a263a20aa9dba2e0",
+    "thumbs/far-reach-landscape.jpg": "60de7a43f81d5ed451921760f4fed92e485d10a3d2a6858ea511a33559ad8e10"
   },
-  "look": "c60ff5d7d21f12ba855000def7e6ed94a76eaff841654ef192b1fca46ed2ec49"
+  "look": "469b88ed676cd299a95b8af8f80d45fe76fc93990e3ab3b0e664d189cffab61d"
 }
