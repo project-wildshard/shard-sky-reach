@@ -1,0 +1,301 @@
+{
+ "what": "HOST-AUDIT HA6/HA7 look switch, frame proof (lane small-looks)",
+ "engine": "installed @wildshard/engine 0.1.138 via wildshard dev (sdk 0.10.8)",
+ "method": "wildshard dev page per build (switch off = shipped bytes, WS_HA_PORTS=look), headless Chromium --use-angle=metal, 1280x720, devPixels pinned (1x), harness seed 357, six fixed free cameras, Debug time live/midday/night, PNG; diff = per-pixel max channel |a-b|. The clock runs and the clouds, mill, falls and birds move, so the same build shot twice differs too (noise floor).",
+ "glsl": {
+  "off": "far* names (80 sources)",
+  "look": "painter* names (80 sources)"
+ },
+ "off_vs_look": [
+  {
+   "shot": "live-crown-far",
+   "mean": 0.031,
+   "max": 57,
+   "over8": 0.042,
+   "over24": 0.002,
+   "psnr": 57.42
+  },
+  {
+   "shot": "live-diag-top",
+   "mean": 0.264,
+   "max": 178,
+   "over8": 0.436,
+   "over24": 0.25,
+   "psnr": 37.72
+  },
+  {
+   "shot": "live-grove",
+   "mean": 0.079,
+   "max": 147,
+   "over8": 0.113,
+   "over24": 0.022,
+   "psnr": 49.56
+  },
+  {
+   "shot": "live-roost",
+   "mean": 0.261,
+   "max": 193,
+   "over8": 0.498,
+   "over24": 0.395,
+   "psnr": 35.32
+  },
+  {
+   "shot": "live-spawn-windmill",
+   "mean": 0.012,
+   "max": 71,
+   "over8": 0.073,
+   "over24": 0.016,
+   "psnr": 55.39
+  },
+  {
+   "shot": "live-windmill-close",
+   "mean": 0.681,
+   "max": 202,
+   "over8": 1.912,
+   "over24": 0.943,
+   "psnr": 32.83
+  },
+  {
+   "shot": "midday-crown-far",
+   "mean": 0.073,
+   "max": 66,
+   "over8": 0.153,
+   "over24": 0.016,
+   "psnr": 51.8
+  },
+  {
+   "shot": "midday-diag-top",
+   "mean": 0.284,
+   "max": 186,
+   "over8": 0.479,
+   "over24": 0.282,
+   "psnr": 37.88
+  },
+  {
+   "shot": "midday-grove",
+   "mean": 0.307,
+   "max": 155,
+   "over8": 0.84,
+   "over24": 0.168,
+   "psnr": 41.9
+  },
+  {
+   "shot": "midday-roost",
+   "mean": 0.724,
+   "max": 197,
+   "over8": 1.577,
+   "over24": 1.228,
+   "psnr": 31.55
+  },
+  {
+   "shot": "midday-spawn-windmill",
+   "mean": 0.062,
+   "max": 125,
+   "over8": 0.375,
+   "over24": 0.116,
+   "psnr": 46.4
+  },
+  {
+   "shot": "midday-windmill-close",
+   "mean": 1.191,
+   "max": 189,
+   "over8": 3.206,
+   "over24": 1.563,
+   "psnr": 30.82
+  },
+  {
+   "shot": "night-crown-far",
+   "mean": 0.595,
+   "max": 152,
+   "over8": 2.316,
+   "over24": 0.459,
+   "psnr": 38.6
+  },
+  {
+   "shot": "night-diag-top",
+   "mean": 2.383,
+   "max": 179,
+   "over8": 12.339,
+   "over24": 2.408,
+   "psnr": 30.82
+  },
+  {
+   "shot": "night-grove",
+   "mean": 1.391,
+   "max": 211,
+   "over8": 7.123,
+   "over24": 1.74,
+   "psnr": 33.25
+  },
+  {
+   "shot": "night-roost",
+   "mean": 1.39,
+   "max": 196,
+   "over8": 4.934,
+   "over24": 1.743,
+   "psnr": 29.54
+  },
+  {
+   "shot": "night-spawn-windmill",
+   "mean": 0.164,
+   "max": 166,
+   "over8": 1.074,
+   "over24": 0.413,
+   "psnr": 41.77
+  },
+  {
+   "shot": "night-windmill-close",
+   "mean": 3.623,
+   "max": 219,
+   "over8": 10.714,
+   "over24": 5.411,
+   "psnr": 24.67
+  }
+ ],
+ "noise_floor_look_vs_look": [
+  {
+   "shot": "live-crown-far",
+   "mean": 0.36,
+   "max": 147,
+   "over8": 1.083,
+   "over24": 0.24,
+   "psnr": 40.86
+  },
+  {
+   "shot": "live-diag-top",
+   "mean": 1.345,
+   "max": 181,
+   "over8": 4.714,
+   "over24": 0.933,
+   "psnr": 33.42
+  },
+  {
+   "shot": "live-grove",
+   "mean": 0.951,
+   "max": 214,
+   "over8": 4.062,
+   "over24": 0.968,
+   "psnr": 35.21
+  },
+  {
+   "shot": "live-roost",
+   "mean": 1.167,
+   "max": 197,
+   "over8": 2.893,
+   "over24": 1.459,
+   "psnr": 29.56
+  },
+  {
+   "shot": "live-spawn-windmill",
+   "mean": 0.13,
+   "max": 148,
+   "over8": 0.871,
+   "over24": 0.308,
+   "psnr": 42.99
+  },
+  {
+   "shot": "live-windmill-close",
+   "mean": 2.301,
+   "max": 202,
+   "over8": 7.026,
+   "over24": 3.229,
+   "psnr": 27.25
+  },
+  {
+   "shot": "midday-crown-far",
+   "mean": 0.191,
+   "max": 95,
+   "over8": 0.49,
+   "over24": 0.092,
+   "psnr": 45.88
+  },
+  {
+   "shot": "midday-diag-top",
+   "mean": 0.796,
+   "max": 184,
+   "over8": 1.905,
+   "over24": 0.498,
+   "psnr": 35.46
+  },
+  {
+   "shot": "midday-grove",
+   "mean": 0.593,
+   "max": 168,
+   "over8": 1.87,
+   "over24": 0.473,
+   "psnr": 36.9
+  },
+  {
+   "shot": "midday-roost",
+   "mean": 0.963,
+   "max": 194,
+   "over8": 1.997,
+   "over24": 1.338,
+   "psnr": 30.04
+  },
+  {
+   "shot": "midday-spawn-windmill",
+   "mean": 0.083,
+   "max": 134,
+   "over8": 0.52,
+   "over24": 0.177,
+   "psnr": 44.83
+  },
+  {
+   "shot": "midday-windmill-close",
+   "mean": 2.108,
+   "max": 220,
+   "over8": 5.56,
+   "over24": 3.349,
+   "psnr": 27.08
+  },
+  {
+   "shot": "night-crown-far",
+   "mean": 0.371,
+   "max": 168,
+   "over8": 1.13,
+   "over24": 0.247,
+   "psnr": 40.57
+  },
+  {
+   "shot": "night-diag-top",
+   "mean": 1.444,
+   "max": 189,
+   "over8": 5.464,
+   "over24": 1.083,
+   "psnr": 33.48
+  },
+  {
+   "shot": "night-grove",
+   "mean": 0.942,
+   "max": 194,
+   "over8": 4.036,
+   "over24": 0.91,
+   "psnr": 35.39
+  },
+  {
+   "shot": "night-roost",
+   "mean": 0.892,
+   "max": 196,
+   "over8": 2.484,
+   "over24": 0.972,
+   "psnr": 31.25
+  },
+  {
+   "shot": "night-spawn-windmill",
+   "mean": 0.126,
+   "max": 144,
+   "over8": 0.798,
+   "over24": 0.294,
+   "psnr": 43.01
+  },
+  {
+   "shot": "night-windmill-close",
+   "mean": 2.614,
+   "max": 190,
+   "over8": 7.266,
+   "over24": 3.907,
+   "psnr": 26.48
+  }
+ ]
+}

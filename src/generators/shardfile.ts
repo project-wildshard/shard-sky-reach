@@ -16,6 +16,7 @@ import type { MoverData } from '@wildshard/sdk/movers';
 import { risingIsletRows, risingIsletEntryways } from './risingIslets';
 import lookGraphs from '../data/lookGraphs.json' with { type: 'json' };
 import { haPort } from './haPorts';
+import { SKY_DAY_ROW, SKY_LIGHT_STYLE } from './rows/lookRows';
 import manifest from '../manifest.json' with { type: 'json' };
 import { ISLE_MAPS } from './rows/isleLook';
 import { SKY_WORLD_TILE_ROWS as isleProps } from './worldTileRows';
@@ -35,7 +36,7 @@ const isletRows = risingIsletRows(), RISING_ISLETS = isletRows.entries, ENTRYWAY
 const base = emptyShardfile({ slug: 'far-reach', name: 'Sky Reach', author: 'Wildshard', revision: 1, seed: 6417 });
 // ONE-FORMAT OF20b/OF20c: the rays, roost rays, wisps, goats and the Storm Roc are declared rows the engine runs beside the
 // runtime plan (OF19b0); the Roc's fight is a declared `boss` encounter with its panel
-const rows = { ...withConvertedRows(base.rows, SKY_DECLARED_ROWS), looks: [...base.rows.looks, ...SKY_DECLARED_LOOKS] };
+const rows = { ...withConvertedRows(base.rows, SKY_DECLARED_ROWS), looks: [...base.rows.looks, ...SKY_DECLARED_LOOKS], ...haPort('look') ? { days: [SKY_DAY_ROW] } : {} };
 const creatures = { ...base.creatures, brains: SKY_DECLARED_ROWS.brains, spawns: SKY_DECLARED_SPAWNS };
 /** ONE-FORMAT OF31h3: the cell's awake cost, ms per tick with one player in it as microseconds (engine's measured
  * SC8 table, v0.1.19: 0.866 ms); the box weighs the cell by it in place of an engine table of shards. */
@@ -46,7 +47,7 @@ export function skyShardfileRows(navigation: SkyNavigationRows, movers: MoverDat
   return structuredClone(parseShardfile({ ...base, ...SKY_SECTIONS, rows, creatures, encounters: haPort('respawn') ? SKY_DECLARED_ENCOUNTERS.map(({ respawn: _post, ...rest }) => rest) : SKY_DECLARED_ENCOUNTERS, spawn: manifest.spawn, ui: [...base.ui, ...SKY_DECLARED_UI], plumbing, state: { ...SKY_SECTIONS.state, version: 2 }, migrations: slotMigrations, navigation: navigation.navigation, serverBudget: { ...base.serverBudget, awakeMicros: SKY_AWAKE_MICROS, memory: base.serverBudget.memory + navigation.files.reduce((sum, file) => sum + file.decoded, 0) }, accent: 'pink', runtime: null,
   // the material graphs the runtime draws its own meshes in (authored SF59 graph JSON, data/lookGraphs.json), and the
   // samplers: the islands' and boulders' library maps tile, the sward atlas keeps its own
-  look: { ...base.look, materials: { ...base.look.materials, ...lookGraphs, ...SKY_PAINTED_GRAPHS }, samplers: { ...base.look.samplers, [ISLE_MAPS.rock]: { wrap: 'repeat', anisotropy: 4 }, [ISLE_MAPS.meadow]: { wrap: 'repeat', anisotropy: 4 }, [SWARD_ATLAS_FILE.hash]: SWARD_ATLAS_SAMPLER } },
+  look: { ...base.look, ...haPort('look') ? { style: SKY_LIGHT_STYLE } : {}, materials: { ...base.look.materials, ...lookGraphs, ...SKY_PAINTED_GRAPHS }, samplers: { ...base.look.samplers, [ISLE_MAPS.rock]: { wrap: 'repeat', anisotropy: 4 }, [ISLE_MAPS.meadow]: { wrap: 'repeat', anisotropy: 4 }, [SWARD_ATLAS_FILE.hash]: SWARD_ATLAS_SAMPLER } },
   clientChannels: [...SKY_MOVER_VIEWS, ...SKY_LIFT_PROMPTS, ...SKY_DRESSING_PROGRAMS],
   entryways: [...ENTRYWAYS],
   // The authored clips declare every bridge, islet and gate; both hosts install this admitted order once.
