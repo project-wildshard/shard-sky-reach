@@ -1,9 +1,9 @@
 {
   "far-reach": {
-    "version": "0.0.17",
-    "revision": 17,
-    "hash": "4a24aa19fb3f75bc8fe215f01cc0ddb1be1d41e645979f1a34cc182c455470ac",
-    "channel": "staging",
-    "commit": "1e2fbdacd8f006ffc4528fb9d1af22f756048e97"
+    "version": "0.0.18",
+    "revision": 18,
+    "hash": "a582ca7d0251f2368b96d8ad80f53d05a748da49a9ca29cfbc006532a9584059",
+    "channel": "prod",
+    "commit": "0e37db1279587e17c4964f79430776559a49bb79"
   }
 }
